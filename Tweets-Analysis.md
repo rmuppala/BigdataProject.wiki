@@ -3,7 +3,9 @@
 
 ## [Link to source code](https://github.com/rmuppala/BigdataProject)
 
-Label tweets using Stanford core nlp. Define pipleline 
+Label tweets using Stanford core nlp Build Naïve Bayes model. 
+
+Define pipleline 
 
 `val props = new Properties
     props.setProperty("annotators", "tokenize, ssplit, parse, sentiment")
@@ -17,6 +19,7 @@ Find out sentiment score 0 - negative, 1- neutral, 2-positive
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
         val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
 ```
+------------------------Twitters from Livesteam loading to Cassandra-----------------------
 
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
 
