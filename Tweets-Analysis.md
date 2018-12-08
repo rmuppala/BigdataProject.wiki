@@ -3,8 +3,20 @@
 
 ## [Link to source code](https://github.com/rmuppala/BigdataProject)
 
-Used tweets data and removed 
+Label tweets using Stanford core nlp. Define pipleline 
 
+`val props = new Properties
+    props.setProperty("annotators", "tokenize, ssplit, parse, sentiment")
+    val pipeline = new StanfordCoreNLP(props)`
+
+Find out sentiment score 0 - negative, 1- neutral, 2-positive
+
+` val annotation = pipeline.process(line)
+      import scala.collection.JavaConversions._
+      for (sentence <- annotation.get(classOf[CoreAnnotations.SentencesAnnotation])) { //Tree tree = sentence.get(SentimentCoreAnnotations.AnnotatedTree.class);
+        val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
+        val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
+'
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
 
 `val ssc = new StreamingContext(conf, Seconds(5))`
