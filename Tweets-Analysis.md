@@ -7,9 +7,9 @@ Label tweets using Stanford core nlp Build Naïve Bayes model.
 
 Define pipleline 
 
-`val props = new Properties
+```val props = new Properties
     props.setProperty("annotators", "tokenize, ssplit, parse, sentiment")
-    val pipeline = new StanfordCoreNLP(props)`
+    val pipeline = new StanfordCoreNLP(props```
 
 Find out sentiment score 0 - negative, 1- neutral, 2-positive
 
@@ -19,9 +19,8 @@ Find out sentiment score 0 - negative, 1- neutral, 2-positive
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
         val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
 ```
-Build Naïve Bayes model
+Build Naïve Bayes model, Broadcast Stop words 
 
-Broadcast Stop words 
 `val stopWordsList = sc.broadcast(StopwordsLoader.loadStopWords(PropertiesLoader.nltkStopWords))`
 
 Pre process tweets data
@@ -41,8 +40,9 @@ Pre process tweets data
       .filter(_.matches("^[a-zA-Z]+$"))
       .filter(!stopWordsList.contains(_))```
 
-```
-val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
+Create data frame from tweets data, split data 70%, 30% training and testing data, data got sentiment score and tweet text
+
+``` val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
 
     //tweetsDF.show()
 
@@ -50,9 +50,10 @@ val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140
 
     val allDistinctData = tweetsDF.randomSplit(Array(.70,.30),13L)
     val trainingDataSet = allDistinctData(0)
-    val testingDataSet = allDistinctData(1)
+    val testingDataSet = allDistinctData(1) ``
 
-    val tw1= trainingDataSet.filter("_c1 is not null")
+    val tw1= trainingDataSet.filter("_c1 is not null") ```
+
 
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
 
