@@ -17,15 +17,14 @@ Find out sentiment score 0 - negative, 1- neutral, 2-positive
       import scala.collection.JavaConversions._
       for (sentence <- annotation.get(classOf[CoreAnnotations.SentencesAnnotation])) { //Tree tree = sentence.get(SentimentCoreAnnotations.AnnotatedTree.class);
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
-        val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
-```
+        val sentiment = RNNCoreAnnotations.getPredictedClass(tree)```
 Build Naïve Bayes model, Broadcast Stop words 
 
 `val stopWordsList = sc.broadcast(StopwordsLoader.loadStopWords(PropertiesLoader.nltkStopWords))`
 
 Pre process tweets data
 
-``` tweetText.toLowerCase()
+```tweetText.toLowerCase()
       .replaceAll("\n", "")
       .replaceAll("rt\\s+", "")
       .replaceAll("\\s+@\\w+", "")
@@ -42,7 +41,7 @@ Pre process tweets data
 
 Create data frame from tweets data, split data 70%, 30% training and testing data, data got sentiment score and tweet text
 
-``` val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
+```val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
 
     //tweetsDF.show()
 
@@ -52,7 +51,7 @@ Create data frame from tweets data, split data 70%, 30% training and testing dat
     val trainingDataSet = allDistinctData(0)
     val testingDataSet = allDistinctData(1) ``
 
-    val tw1= trainingDataSet.filter("_c1 is not null") ```
+    val tw1= trainingDataSet.filter("_c1 is not null")```
 
 
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
