@@ -19,6 +19,41 @@ Find out sentiment score 0 - negative, 1- neutral, 2-positive
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
         val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
 ```
+Build Naïve Bayes model
+
+Broadcast Stop words 
+`val stopWordsList = sc.broadcast(StopwordsLoader.loadStopWords(PropertiesLoader.nltkStopWords))`
+
+Pre process tweets data
+
+``` tweetText.toLowerCase()
+      .replaceAll("\n", "")
+      .replaceAll("rt\\s+", "")
+      .replaceAll("\\s+@\\w+", "")
+      .replaceAll("@\\w+", "")
+      .replaceAll("\\s+#\\w+", "")
+      .replaceAll("#\\w+", "")
+      .replaceAll("(?:https?|http?)://[\\w/%.-]+", "")
+      .replaceAll("(?:https?|http?)://[\\w/%.-]+\\s+", "")
+      .replaceAll("(?:https?|http?)//[\\w/%.-]+\\s+", "")
+      .replaceAll("(?:https?|http?)//[\\w/%.-]+", "")
+      .split("\\W+")
+      .filter(_.matches("^[a-zA-Z]+$"))
+      .filter(!stopWordsList.contains(_))```
+
+```
+val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
+
+    //tweetsDF.show()
+
+    tweetsDF.printSchema()
+
+    val allDistinctData = tweetsDF.randomSplit(Array(.70,.30),13L)
+    val trainingDataSet = allDistinctData(0)
+    val testingDataSet = allDistinctData(1)
+
+    val tw1= trainingDataSet.filter("_c1 is not null")
+
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
 
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
