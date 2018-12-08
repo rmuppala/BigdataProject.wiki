@@ -24,7 +24,8 @@ Build Naïve Bayes model, Broadcast Stop words
 
 Pre process tweets data
 
-```tweetText.toLowerCase()
+```
+tweetText.toLowerCase()
       .replaceAll("\n", "")
       .replaceAll("rt\\s+", "")
       .replaceAll("\\s+@\\w+", "")
@@ -37,11 +38,13 @@ Pre process tweets data
       .replaceAll("(?:https?|http?)//[\\w/%.-]+", "")
       .split("\\W+")
       .filter(_.matches("^[a-zA-Z]+$"))
-      .filter(!stopWordsList.contains(_))```
+      .filter(!stopWordsList.contains(_))
+```
 
 Create data frame from tweets data, split data 70%, 30% training and testing data, data got sentiment score and tweet text
 
-```val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
+```
+val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140TrainingFilePath)
 
     //tweetsDF.show()
 
@@ -51,7 +54,8 @@ Create data frame from tweets data, split data 70%, 30% training and testing dat
     val trainingDataSet = allDistinctData(0)
     val testingDataSet = allDistinctData(1) ``
 
-    val tw1= trainingDataSet.filter("_c1 is not null")```
+    val tw1= trainingDataSet.filter("_c1 is not null")
+```
 
 
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
