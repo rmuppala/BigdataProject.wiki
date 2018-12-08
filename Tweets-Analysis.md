@@ -7,9 +7,9 @@ Label tweets using Stanford core nlp Build Naïve Bayes model.
 
 Define pipleline 
 
-`val props = new Properties
+```val props = new Properties
     props.setProperty("annotators", "tokenize, ssplit, parse, sentiment")
-    val pipeline = new StanfordCoreNLP(props)`
+    val pipeline = new StanfordCoreNLP(props)```
 
 Find out sentiment score 0 - negative, 1- neutral, 2-positive
 
@@ -18,6 +18,7 @@ Find out sentiment score 0 - negative, 1- neutral, 2-positive
       for (sentence <- annotation.get(classOf[CoreAnnotations.SentencesAnnotation])) { //Tree tree = sentence.get(SentimentCoreAnnotations.AnnotatedTree.class);
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
         val sentiment = RNNCoreAnnotations.getPredictedClass(tree)```
+
 Build Naïve Bayes model, Broadcast Stop words 
 
 `val stopWordsList = sc.broadcast(StopwordsLoader.loadStopWords(PropertiesLoader.nltkStopWords))`
