@@ -23,3 +23,20 @@ We then also attempted to run a Naive Bayes analysis on the live data, but it cr
 
       (status.getId, avgSent, bayesScore, status.getGeoLocation, status.getLang, status.getUser.getLocation, status.getText)
 ```
+This information is then stored to a locally running instance of Cassandra.
+
+To do this, a connection to Cassandra needs to be made in the Spark configuration.
+```scala
+val conf = new SparkConf()
+      .set("cassandra.connection.host","127.0.0.1:9042")
+      .setMaster("local[2]")
+```
+
+Saving data to Cassandra is straightforward. Since the tweet data is already in the form of an RDD, each RDD can be saved directly to Cassandra by iterating through the processed tweets.
+```scala
+data.foreachRDD{rdd=>
+      if (rdd.count() > 0) {
+        rdd.saveToCassandra("tweets","tweet")
+      }
+    }
+```
