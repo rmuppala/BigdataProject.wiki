@@ -3,6 +3,8 @@
 
 ## [Link to source code](https://github.com/rmuppala/BigdataProject)
 
+youtube video link: https://www.youtube.com/watch?v=MXLIc_y2fw4&t=8s
+
 Label tweets using Stanford core nlp Build Naïve Bayes model. 
 
 Define pipleline 
