@@ -1,5 +1,6 @@
 # Tweets Analysis
 ## Performing Sentiment Analysis on Live Twitter Stream
+[https://github.com/rmuppala/BigdataProject/blob/master/src/main/scala/TwitterStream.scala](https://github.com/rmuppala/BigdataProject/blob/master/src/main/scala/TwitterStream.scala)
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
 
 `val ssc = new StreamingContext(conf, Seconds(5))`
