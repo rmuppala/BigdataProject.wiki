@@ -76,15 +76,53 @@ WITH OPTIONS = {
 };
 ```
 ### Querying the data
+
 `SELECT count(*) FROM tweet;`
+```
  count
 -------
   2304
+```
 ```SQL
 SELECT count(*) FROM tweet where t_avgsent = 3 ALLOW FILTERING;
 SELECT count(*) FROM tweet where t_avgsent = 2 ALLOW FILTERING;
 SELECT count(*) FROM tweet where t_avgsent = 1 ALLOW FILTERING;
 ```
- count(3) count(2)  count(1)
+```
+  count(3) count(2)  count(1)
 ----------------------------
    159      886       1252
+```
+```SQL
+select t_text from tweet where t_text like '%sweepstakes%';
+```
+```
+t_text
+-------------------------------------------------------------------------------------------------------------------------------------------------
+                                                              My Family = Merry and Bright for the holidays. #MerryandBrightSweepstakes  @sprint
+                                                                                        @sprint Trying to save money! #MerryandBrightSweepstakes
+                                                                                      @Sprint #MerryandBrightSweepstakes https://t.co/GV3yvgF5z0
+                                                                 @sprint #MerryandBrightSweepstakes Spending time with my dad in the hospital ≡ƒÆò
+                                                                       @sprint #MerryandBrightSweepstakes hapyt to try and win this Sweepstakes.
+                                                                               Love the joy of the holidays! @sprint  #MerryandBrightSweepstakes
+                                                                                @sprint Driving 3 hours to see family #MerryandBrightSweepstakes
+                                                           @sprint going to s Christmas work party for the first time #MerryandBrightSweepstakes
+                                                                                                             @sprint  #MerryandBrightSweepstakes
+```
+```SQL
+select t_text from tweet where t_avgsent = 3 ALLOW FILTERING;
+```
+```
+ t_text
+------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                     @sprint great company!
+                                                                                                              @sprintcare @MichelCombes Thanks!
+                                                                                                                               @sprint the best
+                                                         @sprint I hope everyone has a safe and wonderful holiday! Γ¥ñ∩╕Å #MerryandBrightSweepstakes
+    RT @RANGlobal: A great first panel discussion moderated by @MobileExperts1, with @sprint @Bell @ATT talking on the expectations of 5G fromΓÇª
+                                                                                       @Sprint #MerryandBrightSweepstakes I am merry and bright
+                                                                                                                         @sprint happy holidays
+                                                                                                                    @sprint  Best phone company
+   RT @icomglobal: See video of @AmpleroInc & @sprint #ArtificialIntelligence Category #Winners in #icom18 #DataCreativity Awards with #ecosysΓÇª
+                                                                                       @Sprint #MerryandBrightSweepstakes I am merry and bright
+```
