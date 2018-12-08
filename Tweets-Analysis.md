@@ -77,3 +77,14 @@ WITH OPTIONS = {
 ```
 ### Querying the data
 `SELECT count(*) FROM tweet;`
+ count
+-------
+  2304
+```SQL
+SELECT count(*) FROM tweet where t_avgsent = 3 ALLOW FILTERING;
+SELECT count(*) FROM tweet where t_avgsent = 2 ALLOW FILTERING;
+SELECT count(*) FROM tweet where t_avgsent = 1 ALLOW FILTERING;
+```
+ count(3) count(2)  count(1)
+----------------------------
+   159      886       1252
