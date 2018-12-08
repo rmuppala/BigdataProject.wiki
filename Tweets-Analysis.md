@@ -60,6 +60,55 @@ val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140
 
     val tw1= trainingDataSet.filter("_c1 is not null")
 ```
+Using training generate LableRDD with socre and tweet and build Navie Model
+
+```
+val tw1= trainingDataSet.filter("_c1 is not null")
+    //val labeledRDD = tweetsDF.select("score", "text").rdd.map {
+      val labeledRDD = tw1.rdd.map {
+      case Row(text: String, score: Int) =>
+        println(text)
+        //val scoreInt = score.toLong
+        val scoreInt = score
+        val tweetInWords: Seq[String] = MLlibSentimentAnalyzer.getBarebonesTweetText(text, stopWordsList.value)
+        LabeledPoint(scoreInt, MLlibSentimentAnalyzer.transformFeatures(tweetInWords))
+    }
+
+     labeledRDD.randomSplit(Array(.70,.30),13L)
+
+
+   val naiveBayesModel: NaiveBayesModel = NaiveBayes.train(labeledRDD, lambda = 1.0, modelType = "multinomial")
+    //naiveBayesModel.save(sc, PropertiesLoader.naiveBayesModelPath) */
+```
+
+Load Naïve Bayes model, create LableRdd with Test Naïve Model predict sentiment score
+
+```
+val naiveBayesModel : NaiveBayesModel = NaiveBayesModel.load(sc, "data/tweets_sentiment/NBModel")
+
+    val tw2= testingDataSet.filter("_c1 is not null")
+    val actualVsPredictionRDD = tw2.rdd.map {
+      case Row(tweet: String, score: Int) =>
+        val tweetText = replaceNewLines(tweet)
+        val tweetInWords: Seq[String] = MLlibSentimentAnalyzer.getBarebonesTweetText(tweetText, stopWordsList.value)
+        (score.toDouble,
+          naiveBayesModel.predict(MLlibSentimentAnalyzer.transformFeatures(tweetInWords))
+          )
+    }
+
+```
+Create Confusion Matrix and findout accuracy
+
+```
+val metrics = new MulticlassMetrics(actualVsPredictionRDD)
+
+    val confusionMatrix = metrics.confusionMatrix
+    println("Twitter Model Confusion Matrix= \n",confusionMatrix)
+    println( "Twitter Model  Accuracy " + metrics.accuracy )
+
+```
+
+
 
 
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
