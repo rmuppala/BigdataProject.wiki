@@ -40,3 +40,25 @@ data.foreachRDD{rdd=>
       }
     }
 ```
+## Setting up the Cassandra Database
+Assuming that Cassandra is already installed and able to run on the host system, the keyspace and table name need to be started in order to save data to Cassandra.
+
+### Create the Keyspace
+Since we're dealing with tweet data, the keyspace was set to "tweets".
+```
+CREATE KEYSPACE "tweets"
+WITH replication = {'class': 'SimpleStrategy', 'replication_factor' : 1};
+```
+### Create the Table
+```
+USE tweets;
+CREATE TABLE tweet(
+t_id bigint,
+t_avgsent int,
+t_bayes int,
+t_geo text,
+t_lang text,
+t_location text,
+t_text text.
+PRIMARY KEY (t_id));
+```
