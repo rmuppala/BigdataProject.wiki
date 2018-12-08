@@ -13,11 +13,13 @@ Define pipleline
 
 Find out sentiment score 0 - negative, 1- neutral, 2-positive
 
-```val annotation = pipeline.process(line)
+```
+val annotation = pipeline.process(line)
       import scala.collection.JavaConversions._
       for (sentence <- annotation.get(classOf[CoreAnnotations.SentencesAnnotation])) { //Tree tree = sentence.get(SentimentCoreAnnotations.AnnotatedTree.class);
         val tree = sentence.get(classOf[SentimentCoreAnnotations.SentimentAnnotatedTree])
-        val sentiment = RNNCoreAnnotations.getPredictedClass(tree)```
+        val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
+```
 
 Build Naïve Bayes model, Broadcast Stop words 
 
