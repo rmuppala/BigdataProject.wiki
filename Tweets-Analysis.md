@@ -22,7 +22,8 @@ val annotation = pipeline.process(line)
         val sentiment = RNNCoreAnnotations.getPredictedClass(tree)
 ```
 
-Build Naïve Bayes model, Broadcast Stop words 
+Build Naïve Bayes model
+Broadcast Stop words 
 
 `val stopWordsList = sc.broadcast(StopwordsLoader.loadStopWords(PropertiesLoader.nltkStopWords))`
 
@@ -60,7 +61,7 @@ val tweetsDF: DataFrame = loadSentiment140File(sc, PropertiesLoader.sentiment140
 
     val tw1= trainingDataSet.filter("_c1 is not null")
 ```
-Using training generate LableRDD with socre and tweet and build Navie Model
+Using training generate LableRDD , get the socre ,tweet from data frames Row  and build Navie Model
 
 ```
 val tw1= trainingDataSet.filter("_c1 is not null")
@@ -107,8 +108,15 @@ val metrics = new MulticlassMetrics(actualVsPredictionRDD)
     println( "Twitter Model  Accuracy " + metrics.accuracy )
 
 ```
+Naïve Bayes results
+```
+(Twitter Model Confusion Matrix= 
+,441.0  116.0  60.0  
+0.0    11.0   1.0   
+0.0    0.0    9.0   )
 
-
+Twitter Model  Accuracy 0.7225705329153606
+```
 
 
 ------------------------Twitters from Livesteam loading to Cassandra-----------------------
