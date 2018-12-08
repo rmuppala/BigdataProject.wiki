@@ -246,4 +246,26 @@ select t_text from tweet where t_avgsent = 3 ALLOW FILTERING;
                                                                                                                     @sprint  Best phone company
    RT @icomglobal: See video of @AmpleroInc & @sprint #ArtificialIntelligence Category #Winners in #icom18 #DataCreativity Awards with #ecosysΓÇª
                                                                                        @Sprint #MerryandBrightSweepstakes I am merry and bright
+
 ```
+
+## K-Means clustering:
+
+ unsupervised learning algorithm that is mainly used for the clustering and one of the popular method. Basically we need to provide the value of k. based on the value of K the data points are assigned to the clusters with the minimum euclidean distance. 
+
+this is the basic clustering output for the three value of K having 3.
+
+
+![](https://github.com/Githubhari9966/Bigdata-Programming/blob/master/project/wiki%201.PNG)
+
+after providing the data given to the K-Means algorithm it will throw the graph as:
+
+
+![](https://github.com/Githubhari9966/Bigdata-Programming/blob/master/project/wiki%202.PNG)
+
+it will give the output  as the count of the tweets as positive, neutral, negative count.
+
+
+![](https://github.com/Githubhari9966/Bigdata-Programming/blob/master/project/Screen%20Shot%202018-12-07%20at%2012.10.30%20PM.png)
+
+
