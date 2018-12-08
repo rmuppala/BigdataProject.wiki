@@ -1,2 +1,25 @@
 # Tweets Analysis
-## 
+## Performing Sentiment Analysis on Live Twitter Stream
+Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
+`val ssc = new StreamingContext(conf, Seconds(5))`
+    
+TwitterUtils provides the ability to accept filters, this is done using arguments. In this case, we chose @sprint and @sprintcare. Those arguments are grabbed and separated into two different entities to be used later.
+`val filters = args.take(args.length)`
+
+Get a feed from Twitter using TwitterUtils.createStream. It accepts three parameters: the spark streaming context, the credentials, and the filters. The filters function to limit the tweets returned by looking for those keywords in the tweet text. In this implementation, the credentials are set up using a twitter4j.properties file, so None is passed to the createStream method.
+`val stream = TwitterUtils.createStream(ssc, None, filters)`
+
+The twitter stream is composed of RDDs which can be processed as "status"s. Each individual status can then have the tweet text analyzed for sentiment. We use the CluLab scala wrapper of the StanfordCoreNLP library for sentiment analysis. This returns an array of scores, one score per sentence identified. To get an overall score, these scores are averaged.
+```scala
+val data = stream.map{status =>
+
+      val sentiment = CoreNLPSentimentAnalyzer.sentiment(status.getText)
+      val avgSent = sentiment.reduce(_+_)/sentiment.length
+```
+
+We then also attempted to run a Naive Bayes analysis on the live data, but it created several issues: multiple threads were querying twitter for data at once, this resulted in the Twitter API cutting off access to the application; in addition, all these processes consumed all the available system memory resulting in a crash if the program was allowed to run despite all the error notifications from Twitter. Anticipating these results, the database was created with an extra column, and a placeholder 2 was used to map out a new RDD. The information extracted from the tweets was the ID, the geoLocation (if provided, null if not), the language, the user defined location, and the tweet text.
+```scala
+      val bayesScore = 2
+
+      (status.getId, avgSent, bayesScore, status.getGeoLocation, status.getLang, status.getUser.getLocation, status.getText)
+```
