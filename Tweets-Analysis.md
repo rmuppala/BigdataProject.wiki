@@ -1,12 +1,15 @@
 # Tweets Analysis
 ## Performing Sentiment Analysis on Live Twitter Stream
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
+
 `val ssc = new StreamingContext(conf, Seconds(5))`
     
 TwitterUtils provides the ability to accept filters, this is done using arguments. In this case, we chose @sprint and @sprintcare. Those arguments are grabbed and separated into two different entities to be used later.
+
 `val filters = args.take(args.length)`
 
 Get a feed from Twitter using TwitterUtils.createStream. It accepts three parameters: the spark streaming context, the credentials, and the filters. The filters function to limit the tweets returned by looking for those keywords in the tweet text. In this implementation, the credentials are set up using a twitter4j.properties file, so None is passed to the createStream method.
+
 `val stream = TwitterUtils.createStream(ssc, None, filters)`
 
 The twitter stream is composed of RDDs which can be processed as "status"s. Each individual status can then have the tweet text analyzed for sentiment. We use the CluLab scala wrapper of the StanfordCoreNLP library for sentiment analysis. This returns an array of scores, one score per sentence identified. To get an overall score, these scores are averaged.
@@ -62,3 +65,15 @@ t_location text,
 t_text text.
 PRIMARY KEY (t_id));
 ```
+### Set an Index to allow text searching
+```sql
+CREATE CUSTOM INDEX idx_loc ON tweets.tweet (t_location)
+USING 'org.apache.cassandra.index.sasi.SASIIndex'
+WITH OPTIONS = {
+'mode': 'CONTAINS',
+'analyzer_class': 'org.apache.cassandra.index.sasi.analyzer.NonTokenizingAnalyzer',
+'case_sensitive': 'false'
+};
+```
+### Querying the data
+`SELECT count(*) FROM tweet;`
