@@ -3,6 +3,7 @@
 
 ## [Link to source code](https://github.com/rmuppala/BigdataProject)
 
+Used tweets data and removed 
 
 Instantiate a Spark Streaming context with a specified refresh timer. We chose 5 seconds.
 
